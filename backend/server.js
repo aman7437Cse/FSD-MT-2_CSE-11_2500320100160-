@@ -3,21 +3,26 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import connectDB from "./config/db.js";
+import roomRoutes from "./routes/roomRoutes.js";
+import customerRoutes from "./routes/customerRoutes.js";
+import bookingRoutes from "./routes/bookingRoutes.js";
 
 dotenv.config();
 
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
-// Home route
+// Room Routes
+app.use("/api/rooms", roomRoutes);
+app.use("/api/customers", customerRoutes);
+app.use("/api/bookings", bookingRoutes);
+
 app.get("/", (req, res) => {
     res.send("Hotel Room Booking API is Running");
 });
 
-// Start server after database connection
 const startServer = async () => {
     await connectDB();
 
